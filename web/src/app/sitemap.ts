@@ -7,6 +7,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const routes = [
     "",
     "/lookup",
+    "/terpenes",
     "/pricing",
     "/about",
     "/privacy-policy",
@@ -17,6 +18,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     url: `${baseUrl}${route}`,
     lastModified: new Date(),
     changeFrequency: route === "" ? ("weekly" as const) : ("monthly" as const),
-    priority: route === "" ? 1 : route === "/lookup" ? 0.9 : 0.7,
+    priority:
+      route === ""
+        ? 1
+        : route === "/lookup"
+          ? 0.9
+          : route === "/terpenes"
+            ? 0.8
+            : 0.7,
   }));
 }

@@ -5,7 +5,8 @@ import { usePathname } from "next/navigation";
 import { Logo } from "./Logo";
 
 const navItems = [
-  { label: "Tool", href: "/lookup" },
+  { label: "Clinical Tool", href: "/lookup" },
+  { label: "Terpenes", href: "/terpenes" },
   { label: "How It Works", href: "/#how-it-works" },
   { label: "Pricing", href: "/pricing" },
   { label: "About", href: "/about" },
@@ -43,7 +44,13 @@ export function Header() {
             href="/lookup"
             className="text-sm text-text-secondary hover:text-text-primary"
           >
-            Tool
+            Clinical
+          </Link>
+          <Link
+            href="/terpenes"
+            className="text-sm text-text-secondary hover:text-text-primary"
+          >
+            Terpenes
           </Link>
           <Link
             href="/pricing"

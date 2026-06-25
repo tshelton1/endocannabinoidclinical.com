@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { Button } from "@/components/Button";
 
 function WaitlistForm({ tier }: { tier: string }) {
   const [submitted, setSubmitted] = useState(false);
@@ -26,7 +25,7 @@ function WaitlistForm({ tier }: { tier: string }) {
       <input
         type="email"
         required
-        placeholder="your.email@hospital.org"
+        placeholder="your.email@example.com"
         className="w-full rounded-sm border border-border-subtle bg-background px-4 py-3 text-sm text-text-primary placeholder:text-text-tertiary focus:border-border-emphasis focus:outline-none"
       />
       <button
@@ -45,6 +44,7 @@ interface PricingTierProps {
   period: string;
   features: string[];
   recommended?: boolean;
+  audience?: string;
 }
 
 function PricingTier({
@@ -53,6 +53,7 @@ function PricingTier({
   period,
   features,
   recommended = false,
+  audience,
 }: PricingTierProps) {
   return (
     <div
@@ -60,6 +61,9 @@ function PricingTier({
     >
       {recommended && (
         <span className="label-small mb-4">Recommended</span>
+      )}
+      {audience && (
+        <p className="mb-2 text-xs text-text-tertiary">{audience}</p>
       )}
       <h2 className="text-xl text-text-primary">{name}</h2>
       <div className="mt-4 mb-6">
@@ -86,22 +90,24 @@ function PricingTier({
 
 export function PricingContent() {
   return (
-    <div className="mx-auto max-w-4xl px-6 py-12 md:py-16">
+    <div className="mx-auto max-w-5xl px-6 py-12 md:py-16">
       <p className="label-small mb-4">Pricing</p>
       <h1 className="mb-4 text-2xl text-text-primary md:text-3xl">
-        Clinical reference access
+        Plans for clinicians and curious consumers
       </h1>
       <p className="mb-12 max-w-2xl text-sm leading-relaxed text-text-secondary">
-        Subscription plans for individual clinicians and institutional
-        departments. Payment processing is not yet connected — join the waitlist
-        to be notified at launch.
+        Endocannabinoid Clinical offers separate tools for licensed healthcare
+        teams and general terpene education. Payment processing is not yet
+        connected — join the waitlist to be notified at launch.
       </p>
 
-      <div className="grid gap-8 md:grid-cols-2">
+      <p className="label-small mb-6">For licensed clinicians</p>
+      <div className="mb-16 grid gap-8 md:grid-cols-2">
         <PricingTier
           name="Individual clinician"
           price="$25"
           period="/month"
+          audience="Perioperative clinical reference"
           features={[
             "Unlimited patient lookups",
             "Sample protocol downloads",
@@ -112,6 +118,7 @@ export function PricingContent() {
           name="Institutional / department"
           price="$350"
           period="/month"
+          audience="Perioperative clinical reference"
           features={[
             "Unlimited seats for one department",
             "Downloadable protocol PDFs",
@@ -119,6 +126,22 @@ export function PricingContent() {
             "Department-wide access management",
           ]}
           recommended
+        />
+      </div>
+
+      <p className="label-small mb-6">For general education</p>
+      <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+        <PricingTier
+          name="Terpene Explorer Pro"
+          price="$9"
+          period="/month"
+          audience="Public terpene education — not clinical guidance"
+          features={[
+            "Expanded terpene profiles",
+            "Downloadable strain comparison guides",
+            "Ad-free browsing",
+            "Priority access to new educational content",
+          ]}
         />
       </div>
 
